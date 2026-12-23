@@ -10,7 +10,7 @@ export class AwsSdkJsNotesAppFrontendStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
-    const bucket = aws_s3.Bucket.fromBucketName(this, "WebsiteBucket", "notes-app-frontend");
+    const bucket = aws_s3.Bucket.fromBucketName(this, "WebsiteBucket", `notes-app-frontend-${this.account}-${this.region}`);
 
     new aws_s3_deployment.BucketDeployment(this, "DeployWebsite", {
       sources: [aws_s3_deployment.Source.asset("../frontend/dist")],

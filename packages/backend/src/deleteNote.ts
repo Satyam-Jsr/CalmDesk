@@ -15,7 +15,7 @@ export const handler = async (event: APIGatewayEvent) => {
   };
 
   try {
-    const client = new DynamoDBClient({endpoint});
+    const client = new DynamoDBClient(endpoint ? { endpoint } : {});
     await client.send(new DeleteItemCommand(params));
     return success({ status: true });
   } catch (e) {

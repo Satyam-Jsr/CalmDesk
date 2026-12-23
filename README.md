@@ -1,180 +1,221 @@
-# Note-Taking application using AWS SDK for JavaScript, Amazon DynamoDB, Lambda, Cognito, API Gateway, S3, Cloudfront
+# CalmDesk — Serverless AI Productivity Workspace
 
-| Key          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Environment  | <img src="https://img.shields.io/badge/LocalStack-deploys-4D29B4.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAKgAAACoABZrFArwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAALbSURBVHic7ZpNaxNRFIafczNTGIq0G2M7pXWRlRv3Lusf8AMFEQT3guDWhX9BcC/uFAr1B4igLgSF4EYDtsuQ3M5GYrTaj3Tmui2SpMnM3PlK3m1uzjnPw8xw50MoaNrttl+r1e4CNRv1jTG/+v3+c8dG8TSilHoAPLZVX0RYWlraUbYaJI2IuLZ7KKUWCisgq8wF5D1A3rF+EQyCYPHo6Ghh3BrP8wb1en3f9izDYlVAp9O5EkXRB8dxxl7QBoNBpLW+7fv+a5vzDIvVU0BELhpjJrmaK2NMw+YsIxunUaTZbLrdbveZ1vpmGvWyTOJToNlsuqurq1vAdWPMeSDzwzhJEh0Bp+FTmifzxBZQBXiIKaAq8BBDQJXgYUoBVYOHKQRUER4mFFBVeJhAQJXh4QwBVYeHMQJmAR5GCJgVeBgiYJbg4T8BswYPp+4GW63WwvLy8hZwLcd5TudvBj3+OFBIeA4PD596nvc1iiIrD21qtdr+ysrKR8cY42itCwUP0Gg0+sC27T5qb2/vMunB/0ipTmZxfN//orW+BCwmrGV6vd63BP9P2j9WxGbxbrd7B3g14fLfwFsROUlzBmNM33XdR6Meuxfp5eg54IYxJvXCx8fHL4F3w36blTdDI4/0WREwMnMBeQ+Qd+YC8h4g78wF5D1A3rEqwBiT6q4ubpRSI+ewuhP0PO/NwcHBExHJZZ8PICI/e73ep7z6zzNPwWP1djhuOp3OfRG5kLROFEXv19fXP49bU6TbYQDa7XZDRF6kUUtEtoFb49YUbh/gOM7YbwqnyG4URQ/PWlQ4ASllNwzDzY2NDX3WwioKmBgeqidgKnioloCp4aE6AmLBQzUExIaH8gtIBA/lFrCTFB7KK2AnDMOrSeGhnAJSg4fyCUgVHsolIHV4KI8AK/BQDgHW4KH4AqzCQwEfiIRheKKUAvjuuu7m2tpakPdMmcYYI1rre0EQ1LPo9w82qyNziMdZ3AAAAABJRU5ErkJggg=="> <img src="https://img.shields.io/badge/AWS-deploys-F29100.svg?logo=amazon"> |
-| Services     | DynamoDB, Lambda, Cognito, API Gateway, S3, IAM, Cloudfront                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Integrations | CDK, AWS SDK for JavaScript                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Categories   | Serverless;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Level        | Beginner                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| GitHub       | [Repository link](https://github.com/localstack/aws-sdk-js-notes-app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+[![AWS Serverless](https://img.shields.io/badge/AWS-Serverless-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](https://aws.amazon.com/serverless/)
+[![AWS CDK v2](https://img.shields.io/badge/IaC-AWS%20CDK%20v2-232F3E?style=flat-square&logo=amazonaws&logoColor=white)](https://aws.amazon.com/cdk/)
+[![Amazon Bedrock](https://img.shields.io/badge/AI-Amazon%20Bedrock-00A8E1?style=flat-square)](https://aws.amazon.com/bedrock/)
+[![React 18](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
-## Introduction
+**CalmDesk** is a full-stack, 100% serverless personal productivity workspace and command center built on **Amazon Web Services (AWS)** and powered by **Amazon Bedrock** generative AI. It unifies task management, project tracking, rich notes with S3 file attachments, calendar scheduling, goal milestones, quick-capture inbox, analytics, and a context-grounded AI assistant into a single web application.
 
-The Note-Taking application built using AWS SDK for JavaScript (v3) demonstrates how to build a serverless web application using DynamoDB, Lambda, Cognito, API Gateway, S3 and Cloudfront. This sample application deploys five Lambda functions to create, list, update, delete, and get all the notes. A React-based frontend served via a Cloudfront distribution and an S3 bucket allows the user to interact with the Lambda functions exposed via an API Gateway URL. Users can deploy this application sample on LocalStack & AWS using AWS Cloud Development Kit with no changes. To test this application sample, we will demonstrate how you use LocalStack to deploy the infrastructure on your developer machine and your CI environment. Furthermore, we will showcase how you can interact with the web user interface to verify the application's functionality.
+> **Live Deployment:** [https://d1kqrlprxl0slb.cloudfront.net](https://d1kqrlprxl0slb.cloudfront.net)
 
-## Architecture diagram
+---
 
-The following diagram shows the architecture that this sample application builds and deploys:
+## Table of Contents
 
-![aws-sdk-js-notes-app](images/aws-sdk-js-notes.png)
+- [Problems Solved](#problems-solved)
+- [Architecture](#architecture)
+- [AWS Services & Tech Stack](#aws-services--tech-stack)
+- [Key Features & Screenshots](#key-features--screenshots)
+- [Project Structure](#project-structure)
+- [Getting Started & Deployment](#getting-started--deployment)
+- [Security & Multi-Tenant Isolation](#security--multi-tenant-isolation)
+- [Documentation & Reports](#documentation--reports)
+- [Authors](#authors)
+- [License](#license)
 
-We are using the following AWS services and their features to build our infrastructure:
+---
 
-- [DynamoDB](https://docs.localstack.cloud/user-guide/aws/dynamodb/) as a key-value & document database to perform create, delete, get, list and update operations on the user notes.
-- [S3](https://docs.localstack.cloud/user-guide/aws/s3/) to perform `PUT`, `GET`, `DELETE` operations using a browser client, and deploy the web application on a locally accessible S3 URL.
-- [Lambda](https://docs.localstack.cloud/user-guide/aws/lambda/) to create the serverless functions to create, list, update, delete, and get all the user notes.
-- [IAM](https://docs.localstack.cloud/user-guide/aws/iam/) to create policies to specify roles and permissions for various AWS services.
-- [API Gateway](https://docs.localstack.cloud/user-guide/aws/apigatewayv2/) to expose the Lambda functions to the user through HTTP APIs.
-- [Cognito User Pools](https://docs.localstack.cloud/user-guide/aws/cognito/) for creating an identity pool to generate signed url for S3.
-- [Cloudfront](https://docs.localstack.cloud/user-guide/aws/cloudfront/) to serve frontend content.
-- [S3](https://docs.localstack.cloud/user-guide/aws/s3/) to store files for the frontend build.
+## Problems Solved
 
-## Prerequisites
+1. **Digital Tool Fragmentation & Context Switching**  
+   Productivity workflows are commonly scattered across separate apps for notes, Kanban boards, calendars, cloud storage, and external AI chatbots. CalmDesk consolidates all of these into one synchronized workspace.
+2. **Idle Server Costs**  
+   Traditional monolithic deployments using always-on VMs (EC2) and relational databases (RDS) incur fixed monthly costs even when idle. CalmDesk scales down to zero when inactive using pay-per-request serverless primitives (`$0.00/month` baseline under AWS Free Tier).
+3. **Weak Edge Security & Cross-Tenant Leakage**  
+   API endpoints are gated at the ingress layer by an Amazon API Gateway `CognitoUserPoolsAuthorizer`, rejecting unauthenticated requests with `HTTP 401` before Lambda execution and partitioning DynamoDB data by verified Cognito `sub` UUIDs.
+4. **LLM Hallucinations in Generic AI Assistants**  
+   Instead of generic ungrounded answers, CalmDesk injects the user's real-time tasks, projects, notes, and calendar events into Amazon Bedrock prompts with strict anti-hallucination instructions and low temperature (`0.3`).
 
-- A valid [LocalStack for AWS license](https://localstack.cloud/pricing). Your license provides a [`LOCALSTACK_AUTH_TOKEN`](https://docs.localstack.cloud/aws/getting-started/auth-token/) to activate LocalStack.
-- [`lstk` CLI](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/), installed via `npm install -g @localstack/lstk` or `brew install localstack/tap/lstk`.
-- [AWS CLI](https://docs.localstack.cloud/user-guide/integrations/aws-cli/), required by `lstk aws`.
-- [CDK](https://docs.localstack.cloud/user-guide/integrations/aws-cdk/), used via the `lstk cdk` proxy.
-- [Node.js](https://nodejs.org/en/download/) with `yarn` package manager.
+---
 
-Start LocalStack for AWS with the `LOCALSTACK_AUTH_TOKEN` pre-configured:
+## Architecture
 
-```shell
-export LOCALSTACK_AUTH_TOKEN=<your-auth-token>
-EXTRA_CORS_ALLOWED_ORIGINS=* lstk start
+CalmDesk uses a decoupled, event-driven 3-tier serverless architecture provisioned via **AWS CDK v2 (TypeScript)**:
+
+```mermaid
+flowchart LR
+    User["Browser (React 18 SPA)"] -->|HTTPS| CF["Amazon CloudFront CDN"]
+    CF -->|Static Assets| S3Web["Amazon S3 (Frontend Bucket)"]
+    User -->|Sign Up / Sign In| Cognito["AWS Cognito User & Identity Pools"]
+    User -->|JWT Bearer Token| APIGW["Amazon API Gateway + Cognito Authorizer"]
+    APIGW -->|Authorized Requests| Lambda["AWS Lambda Microservices (Node.js 20)"]
+    Lambda -->|CRUD / User Partitioned| DDB["Amazon DynamoDB (Single-Table)"]
+    Lambda -->|Contextual Inference| Bedrock["Amazon Bedrock (Nova Micro / Claude 3 Haiku)"]
+    User -->|Presigned URLs| S3Files["Amazon S3 (Attachments Bucket)"]
 ```
 
-The `EXTRA_CORS_ALLOWED_ORIGINS` configuration variable allows our website to send requests to the HTTP APIs exposed via the API Gateway. `lstk` always runs the emulator in detached mode; use `lstk logs` or Docker Desktop to view the logs.
+---
 
-## Instructions
+## AWS Services & Tech Stack
 
-You can build and deploy the sample application on LocalStack by running our `Makefile` commands: `build`, `bootstrap`, and `deploy`. Alternatively, here are instructions to deploy it manually step-by-step.
+| Layer | Technology / AWS Service | Role in CalmDesk |
+| :--- | :--- | :--- |
+| **Frontend** | React 18, TypeScript, React-Bootstrap, Bootstrap 5, Vite | Responsive Single-Page Application with light/dark themes |
+| **CDN & Hosting** | Amazon CloudFront + Amazon S3 | Global edge caching, HTTPS enforcement, and SPA routing (`403`/`404` -> `index.html`) |
+| **Authentication** | AWS Cognito (User Pool & Identity Pool) | Email verification, password policies, RS256 JWT tokens, federated S3 access |
+| **API & Security** | Amazon API Gateway (REST) | Request routing, CORS preflight, and `CognitoUserPoolsAuthorizer` edge gating |
+| **Compute** | AWS Lambda (Node.js 20.x, TypeScript, `esbuild`) | Stateless microservices (`createNote`, `listNotes`, `getNote`, `updateNote`, `deleteNote`, `aiAssist`) |
+| **Database** | Amazon DynamoDB | Single-table NoSQL storage (`PAY_PER_REQUEST`), isolated by `userId` (`claims.sub`) |
+| **Generative AI** | Amazon Bedrock (`amazon.nova-micro-v1:0`, Claude 3 Haiku fallback) | Grounded daily briefings, task prioritization, and workspace Q&A |
+| **IaC** | AWS CDK v2 (TypeScript) | Reproducible CloudFormation stack synthesis and deployment |
 
-### Installing dependencies
+---
 
-To install the dependencies, run the following command:
+## Key Features & Screenshots
 
-```shell
+- **Authentication Gate:** Self-signup, 6-digit email verification, and Cognito JWT login.
+- **Executive Dashboard:** Bedrock AI daily briefing, live KPI counters, today's agenda, and daily quote.
+- **Kanban Task Board:** 3-column workflow (*To Do*, *In Progress*, *Completed*) with priority filters and deadlines.
+- **Projects Workspace:** Initiative cards with dynamic task-linked completion percentages.
+- **Notes & Attachments:** Markdown notes with tag filtering and private S3 file attachments via presigned URLs.
+- **Calendar, Goals, Inbox & Analytics:** Monthly schedule grid, 5-category goal trackers, quick-capture triage inbox, and productivity metrics.
+- **Context-Aware AI Assistant:** Real-time Q&A grounded strictly in your actual workspace records.
+
+| Executive Dashboard | Kanban Task Board |
+| :---: | :---: |
+| ![Executive Dashboard](screenshots/screenshot_dashboard.png) | ![Kanban Tasks](screenshots/screenshot_tasks.png) |
+
+| Projects & Workspaces | Context-Aware Bedrock AI |
+| :---: | :---: |
+| ![Projects](screenshots/screenshot_projects.png) | ![AI Assistant](screenshots/screenshot_ai.png) |
+
+---
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/          # GitHub Actions CI build & typecheck workflow
+├── packages/
+│   ├── backend/                # AWS Lambda microservices (Node.js 20 + TypeScript + esbuild)
+│   │   ├── src/
+│   │   │   ├── aiAssist.ts     # Amazon Bedrock grounded AI handler
+│   │   │   ├── createNote.ts   # Create workspace item
+│   │   │   ├── listNotes.ts    # List user-scoped workspace items
+│   │   │   ├── getNote.ts      # Fetch single item by ID
+│   │   │   ├── updateNote.ts   # Update item with DynamoDB reserved-keyword mapping
+│   │   │   ├── deleteNote.ts   # Delete item (user-scoped)
+│   │   │   └── libs/           # Shared DynamoDB DocumentClient helpers
+│   │   └── build.js            # esbuild bundler for Lambda functions
+│   ├── frontend/               # React 18 + Vite + TypeScript SPA
+│   │   └── src/
+│   │       ├── components/     # AppLayout, AiAssistantModal, NewNoteModal, NewTaskModal
+│   │       ├── content/        # Dashboard, Tasks, Projects, Notes, Calendar, Goals, Inbox, Analytics, Settings, Auth
+│   │       ├── hooks/          # WorkspaceProvider & ThemeContext
+│   │       └── libs/           # Cognito authClient, workspaceApi, S3 helpers
+│   ├── infra/                  # AWS CDK v2 TypeScript infrastructure stacks
+│   │   └── cdk/
+│   │       ├── aws-sdk-js-notes-app-stack.ts
+│   │       ├── aws-sdk-js-notes-app-frontend-stack.ts
+│   │       └── notes-api.ts
+│   └── scripts/                # CDK output -> frontend .env population script
+├── screenshots/                # Application UI screenshots
+├── CalmDesk_Project_Report.pdf # Formal 5-page technical project report
+├── CalmDesk_Project_Report.docx# Word version of the project report
+├── GENERAL_PROJECT_DESCRIPTION.md
+├── PROJECT_EXPLANATION.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+└── package.json                # Yarn workspaces root configuration
+```
+
+---
+
+## Getting Started & Deployment
+
+### Prerequisites
+
+- **Node.js** `>= 18` (Node 20 recommended)
+- **Yarn** (`3.3.1` via Corepack: `corepack enable`)
+- **AWS CLI** configured with appropriate credentials (`aws configure`)
+- **AWS CDK v2** (`npm install -g aws-cdk`)
+- **Amazon Bedrock** model access enabled in `us-east-1` for `amazon.nova-micro-v1:0` (and optionally `anthropic.claude-3-haiku-20240307-v1:0`)
+
+### 1. Install Dependencies
+
+```bash
 yarn install
 ```
 
-### Building the Lambda functions
+### 2. Build Backend Lambda Functions
 
-To build the Lambda functions, run the following command:
-
-```shell
-make build
+```bash
+yarn build:backend
 ```
 
-You are expected to see the following output:
+### 3. Bootstrap & Deploy Infrastructure to AWS
 
-```shell
-  dist/updateNote/app.js  186.5kb
-  dist/createNote/app.js  186.1kb
-  dist/deleteNote/app.js  185.9kb
-  dist/getNote/app.js     184.0kb
-  dist/listNotes/app.js   182.5kb
-
-⚡ Done in 75ms
+```bash
+cd packages/infra
+yarn cdk bootstrap
+yarn cdk deploy --all
 ```
 
-### Bootstrapping the CDK
+### 4. Configure & Build Frontend
 
-To bootstrap the CDK, run the following command:
+Create `packages/frontend/.env` using the CDK stack outputs (or run `yarn prepare:frontend` from root):
 
-```shell
-make bootstrap
+```env
+VITE_API_URL=https://<your-api-id>.execute-api.<region>.amazonaws.com/prod/
+VITE_FILES_BUCKET=<your-files-bucket-name>
+VITE_REGION=<your-aws-region>
+VITE_IDENTITY_POOL_ID=<your-cognito-identity-pool-id>
+VITE_USER_POOL_ID=<your-cognito-user-pool-id>
+VITE_USER_POOL_CLIENT_ID=<your-cognito-user-pool-client-id>
 ```
 
-### Deploying the infrastructure
+Then run locally or build for production:
 
-To deploy the infrastructure, run the following command:
-
-```shell
-make deploy
-```
-
-> If you see a `CREATE_FAILED (Deployment failed)` error, wait a few seconds and re-run the command.
-
-You are expected to see the following output:
-
-```shell
-✅  aws-sdk-js-notes-app
-
-✨  Deployment time: 10.5s
-
-Outputs:
-aws-sdk-js-notes-app.FilesBucket = aws-sdk-js-notes-app-filesbucket2b30d8e0-cd2131aa
-aws-sdk-js-notes-app.GatewayUrl = https://61nfdvigog.execute-api.localhost.localstack.cloud:4566/prod/
-aws-sdk-js-notes-app.IdentityPoolId = us-east-1:f3561e4c-2a11-48d5-aaa2-bdc3c5e4d8a6
-aws-sdk-js-notes-app.Region = us-east-1
-aws-sdk-js-notes-app.endpointEndpoint5E1E9134 = https://61nfdvigog.execute-api.localhost.localstack.cloud:4566/prod/
-Stack ARN:
-arn:aws:cloudformation:us-east-1:000000000000:stack/aws-sdk-js-notes-app/ebb32380
-
-✨  Total time: 11.3s
-```
-
-### Configuring the frontend
-
-To configure the frontend to use the deployed infrastructure, run the following command:
-
-```shell
-make prepare-frontend-local
-```
-
-It will update the `packages/frontend/.env` file with the deployed infrastructure's output values.
-
-### Deploying the frontend
-
-```shell
-make build-frontend
-make bootstrap-frontend
-make deploy-frontend
-```
-
-### View the frontend
-
-To start the frontend locally, run the following command:
-
-```shell
+```bash
+# Run local development server
 yarn start:frontend
+
+# Or build production bundle
+yarn build:frontend
 ```
 
-You'll see the URL to access the frontend in the output of the `yarn start:frontend` command
+---
 
-### Testing the web application
+## Security & Multi-Tenant Isolation
 
-To test the web application, open the URL above. You will see the following page:
+- **API Gateway Cognito Authorizer:** Every API route validates the RS256 JWT `Authorization` header before invoking Lambda. Unauthenticated calls are rejected at the edge with `HTTP 401 Unauthorized`.
+- **Cryptographic Tenant Partitioning:** Lambda handlers extract `claims.sub` from `event.requestContext.authorizer.claims` and enforce strict per-user ownership on all reads, updates, and deletes.
+- **Least-Privilege IAM:** Lambda execution roles are scoped specifically to the application DynamoDB table ARN and `bedrock:InvokeModel` on the configured model ARNs.
+- **Private S3 Origins:** Frontend assets are served exclusively through CloudFront, and user file attachments use Cognito Identity Pool federated credentials with presigned URLs.
 
-![The default page of the Note taking application](images/note-taking-application-default-page.png)
+---
 
-To create a new note, click on the **Create a new note** button. You will see the following page:
+## Documentation & Reports
 
-![Adding a note to the application](images/note-taking-application-adding-notes.png)
+- [Formal Project Report (PDF)](CalmDesk_Project_Report.pdf)
+- [Formal Project Report (DOCX)](CalmDesk_Project_Report.docx)
+- [Technical Architecture & AWS Walkthrough](PROJECT_EXPLANATION.md)
+- [General Project Description](GENERAL_PROJECT_DESCRIPTION.md)
 
-You can click on **Create** and see the note added to the list of notes:
+---
 
-![The list of notes](images/note-taking-application-list-of-notes.png)
+## Authors
 
-You can further edit, delete, and view the notes.
+- **Satyam Agarwal**
+- **Aryan Raj Patra**
+- **Neerjyoti Patowary**
 
-### GitHub Action
+---
 
-This application sample hosts an example GitHub Action workflow that starts up LocalStack, builds the Lambda functions, and deploys the infrastructure on the runner. You can find the workflow in the `.github/workflows/main.yml` file. To run the workflow, you can fork this repository and push a commit to the `main` branch.
+## License
 
-Users can adapt this example workflow to run in their own CI environment. LocalStack supports various CI environments, including GitHub Actions, CircleCI, Jenkins, Travis CI, and more. You can find more information about the CI integration in the [LocalStack documentation](https://docs.localstack.cloud/user-guide/ci/).
-
-### Preview environment
-
-This sample further shows off our preview environments feature. Preview environments allow you to deploy your application to a separate environment whenever you want with the right configuration. You can find the workflow in the `.github/workflows/preview.yml` file. You can find more information about preview environments in the [LocalStack documentation](https://docs.localstack.cloud/user-guide/cloud-sandbox/application-previews/).
-
-## Learn more
-
-The sample application is based on a public [AWS sample app](https://github.com/aws-samples/ecs-apigateway-sample) and a [SST tutorial](https://github.com/serverless-stack/demo-notes-app).
-
-## Contributing
-
-We appreciate your interest in contributing to our project and are always looking for new ways to improve the developer experience. We welcome feedback, bug reports, and even feature ideas from the community.
-Please refer to the [contributing file](CONTRIBUTING.md) for more details on how to get started.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

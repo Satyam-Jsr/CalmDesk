@@ -16,6 +16,7 @@ if (typeof (window as any).process === "undefined") {
   (window as any).process = process;
 }
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './index.css';
 
 
 

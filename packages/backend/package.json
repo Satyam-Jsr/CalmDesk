@@ -4,6 +4,7 @@
   "private": true,
   "description": "Backend for notes app created using modular AWS SDK for JavaScript",
   "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1152.0",
     "@aws-sdk/client-dynamodb": "3.245.0",
     "@aws-sdk/util-dynamodb": "3.245.0",
     "nodemon": "^3.1.7"

@@ -12,5 +12,8 @@ export default ({mode}) => {
         "./runtimeConfig": "./runtimeConfig.browser",
       },
     },
+    build: {
+      target: "esnext",
+    },
   });
 }

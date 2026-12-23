@@ -15,7 +15,7 @@ export const handler = async (event: APIGatewayEvent) => {
   };
 
   try {
-    const client = new DynamoDBClient({endpoint});
+    const client = new DynamoDBClient(endpoint ? { endpoint } : {});
     const result = await client.send(new GetItemCommand(params));
     if (result.Item) {
       // Return the retrieved item

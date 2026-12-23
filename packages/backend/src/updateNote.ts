@@ -8,27 +8,63 @@ import { endpoint } from "./libs/endpoint";
 
 export const handler = async (event: APIGatewayEvent) => {
   const data = JSON.parse(event.body || "{}");
+  const noteId = event.pathParameters?.id;
+
+  if (!noteId) {
+    return failure({ status: false, error: "Missing id in path parameters" });
+  }
+
+  const updateExpressions: string[] = [];
+  const expressionAttributeNames: Record<string, string> = {};
+  const expressionAttributeValues: Record<string, any> = {};
+
+  const updatableFields = [
+    "title",
+    "content",
+    "attachment",
+    "tags",
+    "type",
+    "priority",
+    "status",
+    "dueDate",
+    "projectId",
+    "color",
+    "icon",
+    "progress",
+    "isPinned",
+    "startTime",
+    "endTime",
+    "date",
+  ];
+
+  for (const field of updatableFields) {
+    if (data[field] !== undefined) {
+      updateExpressions.push(`#${field} = :${field}`);
+      expressionAttributeNames[`#${field}`] = field;
+      expressionAttributeValues[`:${field}`] = data[field];
+    }
+  }
+
+  // Always update updatedAt
+  updateExpressions.push("#updatedAt = :updatedAt");
+  expressionAttributeNames["#updatedAt"] = "updatedAt";
+  expressionAttributeValues[":updatedAt"] = Date.now().toString();
+
   const params = {
     TableName: process.env.NOTES_TABLE_NAME || "",
-    // 'Key' defines the partition key and sort key of the item to be updated
-    // - 'noteId': path parameter
-    Key: marshall({ noteId: event.pathParameters?.id }),
-    // 'UpdateExpression' defines the attributes to be updated
-    // 'ExpressionAttributeValues' defines the value in the update expression
-    UpdateExpression: "SET content = :content",
-    ExpressionAttributeValues: marshall({ ":content": data.content }),
-    // 'ReturnValues' specifies if and how to return the item's attributes,
-    // where ALL_NEW returns all attributes of the item after the update; you
-    // can inspect 'result' below to see how it works with different settings
+    Key: marshall({ noteId }),
+    UpdateExpression: `SET ${updateExpressions.join(", ")}`,
+    ExpressionAttributeNames: expressionAttributeNames,
+    ExpressionAttributeValues: marshall(expressionAttributeValues),
     ReturnValues: "ALL_NEW",
   };
 
   try {
-    const client = new DynamoDBClient({endpoint});
-    await client.send(new UpdateItemCommand(params));
-    return success({ status: true });
+    const client = new DynamoDBClient(endpoint ? { endpoint } : {});
+    const result = await client.send(new UpdateItemCommand(params));
+    return success({ status: true, attributes: result.Attributes });
   } catch (e) {
-    console.log(e);
-    return failure({ status: false });
+    console.error("Error updating item:", e);
+    return failure({ status: false, error: (e as any)?.message || "Failed to update item" });
   }
 };

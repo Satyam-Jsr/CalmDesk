@@ -147,3 +147,14 @@ cdk.out
 .pnp.*
 
 .idea
+
+### Local automation, browser temp & report generation scratch files ###
+chrome_temp/
+capture_*.py
+generate_report_*.py
+test_browser_render.py
+application.docx
+CalmDesk_Project_Report.html
+.env.*
+!.env.example
+

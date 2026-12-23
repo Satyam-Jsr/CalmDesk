@@ -4,7 +4,7 @@ import { GATEWAY_URL } from "../config";
 import { ButtonSpinner } from "../components";
 import { useNavigate } from "react-router-dom";
 
-const SaveNoteButton = (props: { noteId: string; noteContent: string }) => {
+const SaveNoteButton = (props: { noteId: string; noteContent: string; noteTitle?: string }) => {
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -14,15 +14,19 @@ const SaveNoteButton = (props: { noteId: string; noteContent: string }) => {
     event.preventDefault();
     setIsSaving(true);
 
-    const { noteId, noteContent } = props;
+    const { noteId, noteContent, noteTitle } = props;
     const updateNoteURL = `${GATEWAY_URL}notes/${noteId}`;
 
     try {
       await fetch(updateNoteURL, {
         method: "PUT",
-        body: JSON.stringify({ content: noteContent }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: noteTitle,
+          content: noteContent,
+        }),
       });
-      navigate("/");
+      navigate("/notes");
     } catch (error: any) {
       console.log(error);
       setErrorMsg(`${error.toString()} - ${updateNoteURL} - ${noteContent}`);

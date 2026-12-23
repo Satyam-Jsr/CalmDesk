@@ -5,6 +5,7 @@
   "description": "Frontend for notes app created using modular AWS SDK for JavaScript",
   "dependencies": {
     "@aws-sdk/client-cognito-identity": "3.245.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.1152.0",
     "@aws-sdk/client-polly": "3.245.0",
     "@aws-sdk/client-s3": "3.245.0",
     "@aws-sdk/client-transcribe-streaming": "3.245.0",

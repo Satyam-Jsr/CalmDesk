@@ -31,7 +31,7 @@ export class NotesApi extends Construct {
       : lambda.Code.fromAsset(`../backend/dist/${id}`);
 
     this.handler = new lambda.Function(this, "handler", {
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_22_X,
       handler: "app.handler",
       code: codeConfig,
       environment: {

@@ -9,6 +9,7 @@ import { useNavigate, useParams } from "react-router-dom";
 const ShowNote = () => {
   const { noteId } = useParams<'noteId'>();
   const [isLoading, setIsLoading] = useState(true);
+  const [noteTitle, setNoteTitle] = useState("");
   const [noteContent, setNoteContent] = useState("");
   const [attachment, setAttachment] = useState("");
   const [attachmentURL, setAttachmentURL] = useState("");
@@ -22,6 +23,7 @@ const ShowNote = () => {
       try {
         const response = await fetch(fetchURL);
         const data = await response.json();
+        setNoteTitle(data.title || "Untitled Note");
         setNoteContent(data.content);
         if (data.attachment) {
           setAttachment(data.attachment);
@@ -43,10 +45,20 @@ const ShowNote = () => {
         <Loading />
       ) : (
         <form>
-          <Form.Group controlId="content">
+          <Form.Group controlId="title" className="mb-3">
+            <Form.Label>Note Title</Form.Label>
+            <Form.Control
+              defaultValue={noteTitle}
+              onChange={(e) => {
+                setNoteTitle(e.currentTarget.value);
+              }}
+            />
+          </Form.Group>
+          <Form.Group controlId="content" className="mb-3">
             <Form.Label>Note Content</Form.Label>
             <Form.Control
               as="textarea"
+              rows={6}
               defaultValue={noteContent}
               onChange={(e) => {
                 const content = e.currentTarget.value;
@@ -57,20 +69,20 @@ const ShowNote = () => {
             />
           </Form.Group>
           {attachmentURL && (
-            <Form.Group>
+            <Form.Group className="mb-3">
               <Form.Label>Attachment</Form.Label>
-              <Form.Text>
-                <Card.Link href={attachmentURL}>
+              <div>
+                <Card.Link href={attachmentURL} target="_blank" rel="noreferrer" className="btn btn-sm btn-outline-primary">
                   <span role="img" aria-label="attachment" className="mr-1">
                     📎
                   </span>
-                  {attachment.replace(/^\w+-/, "")}
+                  Download {attachment.replace(/^\d+-/, "")}
                 </Card.Link>
-              </Form.Text>
+              </div>
             </Form.Group>
           )}
           <div className="mt-4 d-flex gap-2">
-            <SaveNoteButton noteId={noteId || ""} noteContent={noteContent}/>
+            <SaveNoteButton noteId={noteId || ""} noteContent={noteContent} noteTitle={noteTitle} />
             <DeleteNoteButton noteId={noteId || ""} attachment={attachment} />
           </div>
         </form>
